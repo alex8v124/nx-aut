@@ -73,6 +73,7 @@ function start() {
         lamp.emissive.set('#fff3d6');
       } else if (name === 'glass' || name === 'clear') {
         o.material.depthWrite = false;
+        if (id === 'nx7' && name === 'glass') o.material.opacity = 0.92; // su interior es muy simple
         o.renderOrder = 1;
       }
     });
@@ -82,11 +83,18 @@ function start() {
     const ray = new THREE.Raycaster();
     const stick = (y, front, width, height, texture, clear) => {
       const s = front ? 1 : -1;
-      ray.set(new THREE.Vector3(0.02, y, s * 6), new THREE.Vector3(0, 0, -s));
-      const hit = ray.intersectObject(root, true)[0];
-      if (!hit) return;
+      // Varios rayos: la placa se apoya en lo que más sobresale y no se hunde en los huecos
+      let out = 0;
+      for (const dx of [-0.45, 0.004, 0.45]) {
+        for (const dy of [-0.45, 0, 0.45]) {
+          ray.set(new THREE.Vector3(dx * width, y + dy * height, s * 6), new THREE.Vector3(0, 0, -s));
+          const hit = ray.intersectObject(root, true)[0];
+          if (hit) out = Math.max(out, s * hit.point.z);
+        }
+      }
+      if (!out) return;
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), new THREE.MeshStandardMaterial({ map: texture, roughness: 0.5, transparent: Boolean(clear), polygonOffset: true, polygonOffsetFactor: -2 }));
-      mesh.position.set(0, y, hit.point.z + s * 0.035);
+      mesh.position.set(0, y, s * (out + 0.012));
       if (!front) mesh.rotation.y = Math.PI;
       car.add(mesh);
     };

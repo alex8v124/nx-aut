@@ -1,7 +1,7 @@
 /**
  * NODUX - Gama de modelos
  * La NX-7 usa los datos del sitio. TK-9, LN-6, UR-3 y VR-1 son modelos de
- * DEMOSTRACIÓN: nombres, precios y cifras son inventados y las fotos tienen créditos en el pie legal.
+ * DEMOSTRACIÓN: nombres, precios y cifras son inventados y los modelos 3D tienen créditos en el pie legal.
  *
  * Imágenes: assets/<id>-<color>.webp (respaldo y miniaturas) y assets/<id>.glb (3D, ver car3d.js).
  */
@@ -65,10 +65,10 @@ const MODELS = [
   }
 ];
 
-// Riel "de cerca": fotos de detalle de cada modelo. `at` mueve el encuadre horizontal.
+// Riel "de cerca": imágenes de detalle de cada modelo, hechas con sus modelos 3D (la cabina de la NX-7 usa fotos del sitio). `at` mueve el encuadre horizontal.
 const DETAILS = {
   nx7: [
-    { img: 'nx7-frontal.webp', name: 'Frontal', title: 'Una mirada que se reconoce', text: 'Parrilla frontal con acabado negro piano y faros LED afilados.' },
+    { img: 'nx7-frontal.webp', name: 'Frontal', title: 'Una mirada que se reconoce', text: 'Parrilla de gran tamaño y faros LED afilados.' },
     { img: 'nx7-aros.webp', name: 'Aros', title: 'Aros de 18 pulgadas', text: 'Aleación de aluminio bitono con acabado diamantado.' },
     { img: 'nx7-posterior.webp', name: 'Posterior', title: 'Luces que esculpen', text: 'Luces traseras LED esculturales y rieles de techo en high gloss.' },
     { img: 'nodux_vehicle_2.jpg', name: 'Techo', title: 'Techo panorámico', text: 'Cristal con accionamiento eléctrico que llena la cabina de luz.', list: ['Vidrios laminados de doble capa acústica'] },
@@ -77,38 +77,38 @@ const DETAILS = {
     { img: 'nx7-pantalla.webp', name: 'Pantalla', title: '15.6 pulgadas Full HD', text: 'La pantalla más grande de su segmento controla todo el auto.', list: ['Android Auto™ y Apple CarPlay®', 'Waze y Google Maps', 'Audio de alta fidelidad'] },
     { img: 'nodux_vehicle_7.jpg', name: 'Acabados', title: 'Ecocuero y tipo madera', text: 'Tapiz completo en ecocuero de alta suavidad con apliques decorativos.' },
     { img: 'nx7-cabina.webp', name: 'Cabina', title: 'Todos viajan cómodos', text: 'Climatizador digital automático eficiente en todas las plazas.', list: ['Conductor: ajuste eléctrico de 6 posiciones', 'Copiloto: regulación de 4 posiciones'], at: '22%' },
-    { img: 'nodux_vehicle_14.jpg', name: 'Carga', title: 'Puerto de carga', text: 'Conéctala en casa, en el trabajo o en un cargador de pared.', list: ['Cable portátil de serie'], at: '80%' }
+    { img: 'nx7-carga.webp', name: 'Carga', title: 'Puerto de carga', text: 'Conéctala en casa, en el trabajo o en un cargador de pared.', list: ['Cable portátil de serie'] }
   ],
   tk9: [
-    { img: 'tk9-faro.webp', name: 'Faros', title: 'Ve antes de llegar', text: 'Faros LED en forma de C que abren el camino cuando se acaba el alumbrado.' },
-    { img: 'tk9-aro.webp', name: 'Aros', title: 'Hechos para la trocha', text: 'Aros de 18 pulgadas con llantas todo terreno de perfil alto.' },
-    { img: 'tk9-tolva.webp', name: 'Tolva', title: '1,050 kg a la espalda', text: 'Barra antivuelco y rieles a los lados para sujetar la carga.', list: ['Remolca hasta 3,500 kg'] },
-    { img: 'tk9-posterior.webp', name: 'Posterior', title: 'Se nota que es 4x4', text: 'Luces traseras altas, lejos del barro y siempre a la vista.' },
-    { img: 'tk9-cabina.webp', name: 'Cabina', title: 'Oficina con volante', text: 'Pantalla vertical al centro y mandos físicos que puedes usar con guantes.', list: ['Cámara 360°', 'Control de descenso'] },
-    { img: 'tk9-aventura.webp', name: 'Aventura', title: 'Duerme donde quieras', text: 'Los rieles soportan una carpa de techo para pasar la noche en ruta.', list: ['Carpa y escalera: accesorios opcionales'] }
+    { img: 'tk9-faro.webp', name: 'Faros', title: 'Ve antes de llegar', text: 'Faros grandes y altos que abren el camino cuando se acaba el alumbrado.' },
+    { img: 'tk9-aro.webp', name: 'Aros', title: 'Hechos para la trocha', text: 'Aros de 18 pulgadas con llantas todo terreno de taco profundo.' },
+    { img: 'tk9-parrilla.webp', name: 'Parrilla', title: 'Da la cara', text: 'Parrilla negra de una pieza y parachoques recortado para subir pendientes sin rozar.' },
+    { img: 'tk9-tolva.webp', name: 'Tolva', title: '1,050 kg a la espalda', text: 'Caja amplia y profunda para herramientas, materiales o el equipo del fin de semana.', list: ['Remolca hasta 3,500 kg'] },
+    { img: 'tk9-altura.webp', name: 'Altura', title: 'Lejos de las piedras', text: 'Carrocería elevada y estribos laterales para subir sin esfuerzo.', list: ['Cámara 360°', 'Control de descenso'] },
+    { img: 'tk9-posterior.webp', name: 'Posterior', title: 'Siempre a la vista', text: 'Luces traseras verticales, lejos del barro, y parachoques con peldaño.' }
   ],
   ln6: [
-    { img: 'ln6-faro.webp', name: 'Faros', title: 'Una sola línea', text: 'El faro sigue la curva del capó para que el aire pase sin tropezar.' },
+    { img: 'ln6-faro.webp', name: 'Faros', title: 'Sin parrilla que estorbe', text: 'Como no tiene radiador que enfriar, el frente es liso y el aire pasa sin tropezar.' },
     { img: 'ln6-aro.webp', name: 'Aros', title: 'Aspas contra el viento', text: 'Aros aerodinámicos de 18 pulgadas que ayudan a estirar cada carga.' },
-    { img: 'ln6-posterior.webp', name: 'Posterior', title: 'Cola de pato', text: 'El doble alerón mantiene el auto pegado a la pista en carretera.' },
-    { img: 'ln6-pantallas.webp', name: 'Pantallas', title: 'Todo en un solo panel', text: 'El tablero y el centro multimedia comparten un mismo marco curvo.' },
-    { img: 'ln6-volante.webp', name: 'Volante', title: 'Manos quietas', text: 'Mandos al alcance del pulgar para no soltar el volante.', list: ['Centrado de carril', 'Crucero adaptativo'] },
-    { img: 'ln6-carga.webp', name: 'Carga', title: 'Enchufa y olvídate', text: 'La tapa se abre sola y el puerto se ilumina para encontrarlo de noche.', list: ['Batería de 77 kWh'] }
+    { img: 'ln6-techo.webp', name: 'Techo', title: 'Cielo de extremo a extremo', text: 'Un solo cristal va del parabrisas a la luneta y llena la cabina de luz.' },
+    { img: 'ln6-cabina.webp', name: 'Cabina', title: 'Todo en una pantalla', text: 'Tablero limpio, consola amplia y nada que te distraiga del camino.', list: ['Centrado de carril', 'Crucero adaptativo'] },
+    { img: 'ln6-posterior.webp', name: 'Posterior', title: 'Se despide con calma', text: 'Una cola corta y levantada que ordena el aire al salir.' },
+    { img: 'ln6-carga.webp', name: 'Carga', title: 'Enchufa y olvídate', text: 'Conéctalo al llegar y sal con la batería llena a la mañana siguiente.', list: ['Batería de 77 kWh'] }
   ],
   ur3: [
-    { img: 'ur3-faro.webp', name: 'Faros', title: 'Mirada traviesa', text: 'Faros LED inclinados y luces de día cuadradas que nadie confunde.' },
-    { img: 'ur3-aro.webp', name: 'Aros', title: 'Grandes para su tamaño', text: 'Aros diamantados de 18 pulgadas que llenan todo el guardafango.' },
-    { img: 'ur3-posterior.webp', name: 'Posterior', title: 'Luces verticales', text: 'Suben por el pilar para que te vean hasta en pleno tráfico.' },
-    { img: 'ur3-maletera.webp', name: 'Maletera', title: 'Entra más de lo que crees', text: '326 litros con la segunda fila arriba y 1,106 cuando la abates.' },
-    { img: 'ur3-carga.webp', name: 'Carga', title: 'Nariz al cargador', text: 'El puerto va adelante: te estacionas de frente y conectas.', list: ['Batería de 52 kWh'], at: '62%' },
-    { img: 'ur3-ciudad.webp', name: 'Ciudad', title: '3.92 metros', text: 'Entra en el espacio que los demás dejaron pasar.', list: ['Detección de peatones', 'Frenado autónomo'], at: '70%' }
+    { img: 'ur3-faro.webp', name: 'Faros', title: 'Mirada redonda', text: 'Dos faros circulares unidos por un panel negro que nadie confunde.' },
+    { img: 'ur3-aro.webp', name: 'Aros', title: 'Grandes para su tamaño', text: 'Aros de 18 pulgadas que llenan todo el guardafango.' },
+    { img: 'ur3-tablero.webp', name: 'Tablero', title: 'Pantalla de puerta a puerta', text: 'Las pantallas ocupan todo el ancho, sobre una repisa de acabado tipo madera.' },
+    { img: 'ur3-posterior.webp', name: 'Posterior', title: 'El mismo gesto, por detrás', text: 'Las luces redondas se repiten atrás para que te reconozcan hasta en pleno tráfico.' },
+    { img: 'ur3-carga.webp', name: 'Carga', title: 'Nariz al cargador', text: 'El puerto va en el capó: te estacionas de frente y conectas.', list: ['Batería de 52 kWh'] },
+    { img: 'ur3-ciudad.webp', name: 'Ciudad', title: '3.92 metros', text: 'Entra en el espacio que los demás dejaron pasar.', list: ['Detección de peatones', 'Frenado autónomo'] }
   ],
   vr1: [
-    { img: 'vr1-faro.webp', name: 'Faros', title: 'Todo tiene un motivo', text: 'Cada abertura del frente lleva aire a los frenos y los radiadores.' },
-    { img: 'vr1-aro.webp', name: 'Aros', title: 'Forjados', text: 'Miden 19 pulgadas adelante y 20 atrás, para poner la fuerza en el piso.', list: ['Frenos carbocerámicos'], at: '35%' },
-    { img: 'vr1-puertas.webp', name: 'Puertas', title: 'Se abren hacia el cielo', text: 'Puertas diédricas: bajar del auto también es un espectáculo.', at: '78%' },
-    { img: 'vr1-posterior.webp', name: 'Posterior', title: 'Respira por atrás', text: 'La malla abierta deja salir el calor del V6 biturbo.', at: '65%' },
-    { img: 'vr1-cabina.webp', name: 'Cabina', title: 'Dos asientos, cero distracciones', text: 'Tablero forrado en microfibra y todo orientado al conductor.', at: '30%' },
-    { img: 'vr1-tablero.webp', name: 'Tablero', title: 'Los datos que importan', text: 'Revoluciones al centro, marcha en grande y levas detrás del volante.', list: ['De 0 a 100 km/h en 3.0 s'] }
+    { img: 'vr1-faro.webp', name: 'Faros', title: 'Todo tiene un motivo', text: 'Cada curva del frente lleva aire a los frenos y los radiadores.' },
+    { img: 'vr1-aro.webp', name: 'Aros', title: 'Forjados', text: 'Miden 19 pulgadas adelante y 20 atrás, para poner la fuerza en el piso.', list: ['Frenos carbocerámicos'] },
+    { img: 'vr1-tomas.webp', name: 'Costado', title: 'Esculpido por el aire', text: 'La puerta se hunde para guiar el aire hacia el motor central.' },
+    { img: 'vr1-cenital.webp', name: 'Desde arriba', title: 'Una gota con ruedas', text: 'Cabina adelantada, cintura estrecha y hombros anchos sobre las ruedas de atrás.' },
+    { img: 'vr1-posterior.webp', name: 'Posterior', title: 'Respira por atrás', text: 'La luz dibuja el contorno y deja el centro abierto para que salga el calor del V6.' },
+    { img: 'vr1-perfil.webp', name: 'Perfil', title: '1.19 metros de alto', text: 'Tan bajo que el horizonte queda a la altura de tus ojos.', list: ['De 0 a 100 km/h en 3.0 s'] }
   ]
 };
