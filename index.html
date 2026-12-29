@@ -50,9 +50,9 @@
       <div class="car">
         <div class="car-shadow"></div>
         <svg class="cable" viewBox="0 0 1038 535" aria-hidden="true"><path pathLength="1" d="M968 158 C1090 150 1130 290 1075 390 S1010 560 1180 600"/></svg>
-        <button class="car-btn" type="button" aria-label="Cambiar el color del auto">
-          <img class="car-img" src="assets/nx7-azul.webp" alt="NODUX NX-7 Híbrida, color Azul Alba" width="1038" height="535">
-          <span class="lamp lamp-a"></span><span class="lamp lamp-b"></span>
+        <button class="car-btn" type="button" aria-label="Auto: arrastra o usa las flechas para girarlo, toca para cambiar el color">
+          <span class="car-body"><img class="car-img" src="assets/nx7-azul.webp" alt="NODUX NX-7 Híbrida, color Azul Alba" width="1038" height="535"></span>
+          <span class="turn-hint"><i class="fa-solid fa-rotate"></i> Arrastra para girar</span>
         </button>
         <svg class="dims" viewBox="0 0 1038 535" aria-hidden="true">
           <path pathLength="1" d="M-50 22V517"/><path pathLength="1" d="M-50 517L386 564"/><path pathLength="1" d="M386 564L1024 475"/>
@@ -164,7 +164,7 @@
       <p class="model-note"></p>
     </div>
     <div class="quote-form">
-      <p class="quote-lead">Déjanos tus datos y un asesor te enviará la cotización.</p>
+      <p class="quote-lead">Déjanos tus datos y envía tu solicitud a un asesor por WhatsApp.</p>
         <form id="leadQuoteForm" class="nodux-lead-form">
             <input type="hidden" name="model" id="modelField" value="NX-7 Híbrida">
             <input type="hidden" name="color" id="colorField" value="Azul Alba">
@@ -194,7 +194,7 @@
             </div>
             <div class="form-group">
               <label for="phone">Teléfono / Celular <span class="required">*</span></label>
-              <input type="tel" id="phone" name="phone" placeholder="Ej: 999 123 456" maxlength="12" required>
+              <input type="tel" id="phone" name="phone" placeholder="Ej: 999 123 456" maxlength="16" required>
             </div>
           </div>
           <div class="form-row-3">
@@ -245,19 +245,19 @@
           </div>
           <div class="form-submit-row text-center">
             <button type="submit" class="pill pill-big form-submit-btn">
-              <i class="fa-solid fa-envelope"></i> SOLICITAR COTIZACIÓN AHORA
+              <i class="fa-brands fa-whatsapp"></i> SOLICITAR POR WHATSAPP
             </button>
-            <p class="form-privacy-note">Tus datos están protegidos conforme a la Ley N° 29733 de Protección de Datos Personales del Perú.</p>
+            <p class="form-privacy-note">Se abrirá WhatsApp con tu solicitud escrita. Tus datos están protegidos conforme a la Ley N° 29733 de Protección de Datos Personales del Perú.</p>
           </div>
         </form>
         <!-- Form Success Message Box (Hidden by default) -->
         <div id="formSuccessMessage" class="form-success-box" style="display: none;">
           <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
-          <h3>¡Solicitud Enviada con Éxito!</h3>
-          <p>Gracias por tu interés en la <strong>NODUX <span class="model-title">NX-7 Híbrida</span></strong>. Un asesor oficial de NODUX se pondrá en contacto contigo en breve para entregarte tu cotización personalizada con el bono de descuento.</p>
+          <h3>Falta un paso: envíala en WhatsApp</h3>
+          <p>Abrimos el chat de NODUX con tu solicitud por <strong><span class="model-title">NX-7 Híbrida</span></strong>. Presiona enviar para que un asesor la reciba. Si WhatsApp no se abrió, usa el botón.</p>
           <div class="success-actions">
             <button type="button" class="pill" id="resetFormBtn">Cotizar otro auto</button>
-            <a href="https://wa.me/51919620888?text=Hola,%20acabo%20de%20enviar%20mi%20cotización%20por%20la%20NX-7%20PHEV" target="_blank" rel="noopener" class="pill pill-line"><i class="fa-brands fa-whatsapp"></i> Chatear por WhatsApp Ahora</a>
+            <a id="quoteWhatsapp" href="https://wa.me/51919620888" target="_blank" rel="noopener" class="pill pill-line"><i class="fa-brands fa-whatsapp"></i> Abrir WhatsApp</a>
           </div>
         </div>
     </div>
@@ -273,7 +273,7 @@
           Autonomía de hasta 1,040 km calculada bajo ciclo de homologación NEDC y hasta 1,130 km bajo ciclo CLTC; la autonomía real dependerá del estilo de manejo, carga del vehículo, uso del climatizador y condiciones del terreno. La NX-7 PHEV incluye cable de carga portátil para enchufe domiciliario. Para mayor información, acérquese a su concesionario NODUX autorizado.
         </p>
         <p>
-          <strong>Modelos de demostración:</strong> TK-9, LN-6, UR-3 y VR-1 son ficticios; sus nombres, precios y especificaciones son de ejemplo. Sus imágenes son fotos de Wikimedia Commons editadas (fondo, color, placas e insignias) y se comparten con la misma licencia, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>: <a href="https://commons.wikimedia.org/wiki/File:Ford_Ranger_(T6,_P703)_Wildtrak_IMG_7320.jpg" target="_blank" rel="noopener">Ford Ranger, por Alexander-93</a>; <a href="https://commons.wikimedia.org/wiki/File:2025_Hyundai_IONIQ_6_Preferred_Long_Range_AWD_in_Ultimate_Red,_front_left,_2026-04-12.jpg" target="_blank" rel="noopener">Hyundai IONIQ 6, por Elise240SX</a>; <a href="https://commons.wikimedia.org/wiki/File:2025_Renault_5_E-Tech_in_Jaune_Pop_nacr%C3%A9,_front_left.jpg" target="_blank" rel="noopener">Renault 5 E-Tech, por Mr.choppers</a>; <a href="https://commons.wikimedia.org/wiki/File:2023_McLaren_Artura,_front_10.27.23.jpg" target="_blank" rel="noopener">McLaren Artura, por Kevauto</a>. Fotos de detalle, recortadas y con insignias cubiertas, también CC BY-SA 4.0: <a href="https://commons.wikimedia.org/wiki/File:Ford_Ranger_(T6,_P703)_Wildtrak_IMG_7323.jpg" target="_blank" rel="noopener">Ford Ranger, por Alexander-93</a>; <a href="https://commons.wikimedia.org/wiki/File:Ford_Ranger_PHEV,_Auto_2025,_Zurich_(20251029-P1074514).jpg" target="_blank" rel="noopener">Ford Ranger PHEV, por Matti Blume</a>; <a href="https://commons.wikimedia.org/wiki/File:2023_Hyundai_Ioniq_6_Limited,_rear_4.27.23.jpg" target="_blank" rel="noopener">IONIQ 6, por Kevauto</a>; <a href="https://commons.wikimedia.org/wiki/File:Hyundai_Ioniq_6_CE1_PE_Interior_%E2%80%93_Seoul_Mobility_Show_2025_(02).jpg" target="_blank" rel="noopener">IONIQ 6, por Treeinkr</a>; <a href="https://commons.wikimedia.org/wiki/File:Hyundai_IONIQ_6_CE1_PE_Black_Monotone_(8).jpg" target="_blank" rel="noopener">IONIQ 6 (volante), por Damian B Oh</a>; <a href="https://commons.wikimedia.org/wiki/File:Hyundai_IONIQ_6_CE_Serenity_White_Pearl_(24).jpg" target="_blank" rel="noopener">IONIQ 6 (carga), por Damian B Oh</a>; <a href="https://commons.wikimedia.org/wiki/File:2025_Renault_5_E-Tech_in_Jaune_Pop_nacr%C3%A9,_rear_left.jpg" target="_blank" rel="noopener">Renault 5, por Mr.choppers</a>; <a href="https://commons.wikimedia.org/wiki/File:Renault_5_E-Tech_GIMS_2024_1X7A2231.jpg" target="_blank" rel="noopener">Renault 5, por Alexander-93</a>; <a href="https://commons.wikimedia.org/wiki/File:Renault_R5_E-Tech,_GIMS_2024,_Le_Grand-Saconnex_(GIMS0105-2).jpg" target="_blank" rel="noopener">Renault 5, por Matti Blume</a>; <a href="https://commons.wikimedia.org/wiki/File:Renault_5_E-Tech_Electric_DSC_2697.jpg" target="_blank" rel="noopener">Renault 5, por Alexander Migl</a>; <a href="https://commons.wikimedia.org/wiki/File:McLaren_Artura_MSO_in_purple_(rear_view)_at_Japan_Mobility_Show_Kansai_2025.jpg" target="_blank" rel="noopener">Artura, por Aos.1905</a>; <a href="https://commons.wikimedia.org/wiki/File:Interior_of_a_McLaren_Artura_(Japanese_specification).jpg" target="_blank" rel="noopener">Artura (cabina), por Aos.1905</a>; <a href="https://commons.wikimedia.org/wiki/File:McLaren_Artura,_IAA_2021,_Munich_(IAA10240).jpg" target="_blank" rel="noopener">Artura, por Matti Blume</a>. Con otra licencia: <a href="https://commons.wikimedia.org/wiki/File:2024_Ford_Ranger_interior.jpg" target="_blank" rel="noopener">Ford Ranger (cabina), por Deathpallie325</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>) y <a href="https://commons.wikimedia.org/wiki/File:McLaren_Artura_(2022)_(52452418513).jpg" target="_blank" rel="noopener">Artura (posterior), por Charles from Port Chester</a> (<a href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noopener">CC BY 2.0</a>).
+          <strong>Modelos de demostración:</strong> TK-9, LN-6, UR-3 y VR-1 son ficticios; sus nombres, precios y especificaciones son de ejemplo. Sus fotos de detalle son de Wikimedia Commons, editadas (fondo, color, placas e insignias) y se comparten con la misma licencia, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>: <a href="https://commons.wikimedia.org/wiki/File:Ford_Ranger_(T6,_P703)_Wildtrak_IMG_7320.jpg" target="_blank" rel="noopener">Ford Ranger, por Alexander-93</a>; <a href="https://commons.wikimedia.org/wiki/File:2025_Hyundai_IONIQ_6_Preferred_Long_Range_AWD_in_Ultimate_Red,_front_left,_2026-04-12.jpg" target="_blank" rel="noopener">Hyundai IONIQ 6, por Elise240SX</a>; <a href="https://commons.wikimedia.org/wiki/File:2025_Renault_5_E-Tech_in_Jaune_Pop_nacr%C3%A9,_front_left.jpg" target="_blank" rel="noopener">Renault 5 E-Tech, por Mr.choppers</a>; <a href="https://commons.wikimedia.org/wiki/File:2023_McLaren_Artura,_front_10.27.23.jpg" target="_blank" rel="noopener">McLaren Artura, por Kevauto</a>. Fotos de detalle, recortadas y con insignias cubiertas, también CC BY-SA 4.0: <a href="https://commons.wikimedia.org/wiki/File:Ford_Ranger_(T6,_P703)_Wildtrak_IMG_7323.jpg" target="_blank" rel="noopener">Ford Ranger, por Alexander-93</a>; <a href="https://commons.wikimedia.org/wiki/File:Ford_Ranger_PHEV,_Auto_2025,_Zurich_(20251029-P1074514).jpg" target="_blank" rel="noopener">Ford Ranger PHEV, por Matti Blume</a>; <a href="https://commons.wikimedia.org/wiki/File:2023_Hyundai_Ioniq_6_Limited,_rear_4.27.23.jpg" target="_blank" rel="noopener">IONIQ 6, por Kevauto</a>; <a href="https://commons.wikimedia.org/wiki/File:Hyundai_Ioniq_6_CE1_PE_Interior_%E2%80%93_Seoul_Mobility_Show_2025_(02).jpg" target="_blank" rel="noopener">IONIQ 6, por Treeinkr</a>; <a href="https://commons.wikimedia.org/wiki/File:Hyundai_IONIQ_6_CE1_PE_Black_Monotone_(8).jpg" target="_blank" rel="noopener">IONIQ 6 (volante), por Damian B Oh</a>; <a href="https://commons.wikimedia.org/wiki/File:Hyundai_IONIQ_6_CE_Serenity_White_Pearl_(24).jpg" target="_blank" rel="noopener">IONIQ 6 (carga), por Damian B Oh</a>; <a href="https://commons.wikimedia.org/wiki/File:2025_Renault_5_E-Tech_in_Jaune_Pop_nacr%C3%A9,_rear_left.jpg" target="_blank" rel="noopener">Renault 5, por Mr.choppers</a>; <a href="https://commons.wikimedia.org/wiki/File:Renault_5_E-Tech_GIMS_2024_1X7A2231.jpg" target="_blank" rel="noopener">Renault 5, por Alexander-93</a>; <a href="https://commons.wikimedia.org/wiki/File:Renault_R5_E-Tech,_GIMS_2024,_Le_Grand-Saconnex_(GIMS0105-2).jpg" target="_blank" rel="noopener">Renault 5, por Matti Blume</a>; <a href="https://commons.wikimedia.org/wiki/File:Renault_5_E-Tech_Electric_DSC_2697.jpg" target="_blank" rel="noopener">Renault 5, por Alexander Migl</a>; <a href="https://commons.wikimedia.org/wiki/File:McLaren_Artura_MSO_in_purple_(rear_view)_at_Japan_Mobility_Show_Kansai_2025.jpg" target="_blank" rel="noopener">Artura, por Aos.1905</a>; <a href="https://commons.wikimedia.org/wiki/File:Interior_of_a_McLaren_Artura_(Japanese_specification).jpg" target="_blank" rel="noopener">Artura (cabina), por Aos.1905</a>; <a href="https://commons.wikimedia.org/wiki/File:McLaren_Artura,_IAA_2021,_Munich_(IAA10240).jpg" target="_blank" rel="noopener">Artura, por Matti Blume</a>. Con otra licencia: <a href="https://commons.wikimedia.org/wiki/File:2024_Ford_Ranger_interior.jpg" target="_blank" rel="noopener">Ford Ranger (cabina), por Deathpallie325</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>) y <a href="https://commons.wikimedia.org/wiki/File:McLaren_Artura_(2022)_(52452418513).jpg" target="_blank" rel="noopener">Artura (posterior), por Charles from Port Chester</a> (<a href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noopener">CC BY 2.0</a>). <strong>Autos en 3D:</strong> son representaciones referenciales, también la de la NX-7, y pueden diferir del vehículo real. Modelos de Sketchfab adaptados (geometría, materiales, insignias y placas), con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>: <a href="https://sketchfab.com/3d-models/4602d4d118b24577881e21c63eaa5340" target="_blank" rel="noopener">2020 Audi E-Tron, por lplp32</a>; <a href="https://sketchfab.com/3d-models/7dcc4fb472ab4e7eb8ae19ad036e2bf9" target="_blank" rel="noopener">Ford Ranger Raptor 2019, por David_Holiday</a>; <a href="https://sketchfab.com/3d-models/3a602469d7874d1397efa67182198705" target="_blank" rel="noopener">Tesla M3 model, por wintrez</a>; <a href="https://sketchfab.com/3d-models/814cf3f8cfd64594b1c4f96e873c3cef" target="_blank" rel="noopener">Honda E, por Alex Murias</a>; <a href="https://sketchfab.com/3d-models/e791b5aee5c6497c83994f4e5f1db84b" target="_blank" rel="noopener">McLaren P1, por hartwelkisaka</a>.
         </p>
       </div>
     </div>
@@ -444,7 +444,9 @@
     <p><a class="pill" href="https://wa.me/51919620888?text=Hola,%20quisiera%20información%20sobre%20la%20recarga%20de%20la%20NX-7%20PHEV" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Preguntar a un asesor</a></p>
   </dialog>
 
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
   <script src="models.js"></script>
   <script src="app.js"></script>
+  <script type="module" src="car3d.js"></script>
 </body>
 </html>

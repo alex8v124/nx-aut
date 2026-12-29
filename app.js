@@ -13,6 +13,7 @@
   const press = (buttons, active) => buttons.forEach(b => b.setAttribute('aria-pressed', b === active));
   const text = (sel, value) => $$(sel).forEach(el => { el.textContent = value; });
   const money = n => Math.round(n).toLocaleString('en-US');
+  const whatsapp = message => `https://wa.me/51919620888?text=${encodeURIComponent(message)}`;
   const wait = ms => new Promise(done => setTimeout(done, ms));
 
   // =========================================================================
@@ -34,6 +35,7 @@
   const [washBase, washNew] = $$('.wash');
   const carBtn = $('.car-btn');
   const carImg = $('.car-img');
+  const carBody = $('.car-body'); // la foto y, si hay, el 3D
   const carShadow = $('.car-shadow');
 
   const MODES = {
@@ -67,6 +69,7 @@
     washNew.dataset.world = next;
     world = next;
     stage.dataset.world = next;
+    window.car3d?.world(next);
     // El color nuevo se derrama desde debajo del auto
     washAnim = animate(washNew, [
       { clipPath: 'circle(0% at 55% 62%)' },
@@ -102,6 +105,7 @@
     chapters.forEach((ch, k) => { ch.classList.toggle('is-on', k === i); ch.inert = k !== i; });
     dial.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
     current = i;
+    window.car3d?.scene(i);
     refresh();
   }
 
@@ -152,6 +156,7 @@
     if (out) await wait(out.effect.getTiming().duration); // no `finished`: en segundo plano se retrasa
     if (job !== carJob) return;
     if (out) out.cancel();
+    window.car3d?.show(model().id, PAINTS[paintId()][1]);
     carImg.src = src;
     carImg.alt = `NODUX ${model().title}, color ${PAINTS[paintId()][0]}`;
     enter();
@@ -170,6 +175,12 @@
     if (i === state.colors[state.model]) return;
     state.colors[state.model] = i;
     syncColor();
+    if (window.car3d?.active) {
+      carJob++;
+      carImg.src = photo();
+      carImg.alt = `NODUX ${model().title}, color ${PAINTS[paintId()][0]}`;
+      return window.car3d.paint(PAINTS[paintId()][1]);
+    }
     // Medio giro con latigazo: el cambio ocurre cuando está de canto
     swapCar(
       () => animate(carImg, [{ transform: 'none', filter: 'blur(0)' }, { transform: 'scaleX(.12) skewY(-3deg)', filter: 'blur(14px)' }], { duration: 170, easing: IN, fill: 'forwards' }),
@@ -198,7 +209,7 @@
     text('.model-name', m.name);
     text('.model-title', m.title);
     text('.model-intro', m.intro);
-    $$('a[href*="wa.me"]').forEach(a => { a.href = `https://wa.me/51919620888?text=${encodeURIComponent(`Hola, deseo información sobre el modelo NODUX ${m.name}`)}`; });
+    $$('a[href*="wa.me"]:not(#quoteWhatsapp)').forEach(a => { a.href = whatsapp(`Hola, deseo información sobre el modelo NODUX ${m.name}`); });
     text('.model-price', `$ ${money(m.price)}`);
     text('.model-soles', `S/. ${money(m.price * 3.7)}${m.id === 'nx7' ? '*' : ''}`);
     text('.model-note', m.id === 'nx7'
@@ -262,8 +273,8 @@
     // El auto actual arranca y se va; el nuevo entra frenando
     animate(carShadow, [{ opacity: 1 }, { opacity: 0, offset: 0.25 }, { opacity: 0, offset: 0.5 }, { opacity: 1 }], { duration: 1200, easing: 'linear' });
     swapCar(
-      () => animate(carImg, [{ transform: 'none', filter: 'blur(0)' }, { transform: `translateX(${dir * -150}%) skewX(${dir * 8}deg)`, filter: 'blur(10px)' }], { duration: 330, easing: IN, fill: 'forwards' }),
-      () => animate(carImg, [{ transform: `translateX(${dir * 150}%) skewX(${dir * 10}deg)`, filter: 'blur(10px)' }, { transform: `translateX(${dir * -2}%) skewX(${dir * -2}deg)`, filter: 'blur(0)', offset: 0.7 }, { transform: 'none', filter: 'blur(0)' }], { duration: 950 })
+      () => animate(carBody, [{ transform: 'none', filter: 'blur(0)' }, { transform: `translateX(${dir * -150}%) skewX(${dir * 8}deg)`, filter: 'blur(10px)' }], { duration: 330, easing: IN, fill: 'forwards' }),
+      () => animate(carBody, [{ transform: `translateX(${dir * 150}%) skewX(${dir * 10}deg)`, filter: 'blur(10px)' }, { transform: `translateX(${dir * -2}%) skewX(${dir * -2}deg)`, filter: 'blur(0)', offset: 0.7 }, { transform: 'none', filter: 'blur(0)' }], { duration: 950 })
     );
   }
 
@@ -290,6 +301,7 @@
     if (dragX === null) return;
     const dx = e.clientX - dragX;
     dragX = null;
+    if (window.car3d?.active) { dragged = Math.abs(dx) > 6; return; } // en 3D, arrastrar gira el auto
     if (Math.abs(dx) < 50) return;
     dragged = true;
     choose(state.model + (dx < 0 ? 1 : -1));
@@ -483,20 +495,37 @@
   const quoteForm = $('#leadQuoteForm');
   const successBox = $('#formSuccessMessage');
 
+  // La solicitud se envía por WhatsApp: se abre el chat de NODUX con todo escrito
+  function quoteMessage() {
+    const m = model();
+    const value = id => $(`#${id}`).value.trim();
+    const option = id => $(`#${id}`).selectedOptions[0].textContent.trim();
+    return [
+      '*Solicitud de cotización NODUX*',
+      '',
+      `*Modelo:* ${m.title}`,
+      `*Color:* ${PAINTS[paintId()][0]}`,
+      `*Precio referencial:* $ ${money(m.price)}`,
+      `*Me interesa:* ${option('interestType')}`,
+      '',
+      `*Nombre:* ${value('fullName')}`,
+      `*${docType.value === 'PASSPORT' ? 'Pasaporte' : docType.value}:* ${value('docNumber')}`,
+      `*Teléfono:* ${value('phone')}`,
+      `*Correo:* ${value('email')}`,
+      `*Departamento:* ${option('department')}`,
+      `*Concesionario:* ${option('dealer')}`,
+      `*Acepta comunicaciones comerciales:* ${$('#acceptCommercial').checked ? 'Sí' : 'No'}`
+    ].join('\n');
+  }
   quoteForm.addEventListener('submit', e => {
     e.preventDefault();
-    const submitBtn = $('.form-submit-btn', quoteForm);
-    const label = submitBtn.innerHTML;
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...';
-    // Simulación: aquí va la llamada real al servidor de cotizaciones
-    setTimeout(() => {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = label;
-      quoteForm.style.display = 'none';
-      successBox.style.display = 'block';
-      successBox.scrollIntoView({ block: 'center' });
-    }, 1000);
+    const url = whatsapp(quoteMessage());
+    $('#quoteWhatsapp').href = url; // por si el navegador bloquea la pestaña nueva
+    const tab = window.open(url, '_blank');
+    if (tab) tab.opener = null;
+    quoteForm.style.display = 'none';
+    successBox.style.display = 'block';
+    successBox.scrollIntoView({ block: 'center' });
   });
   $('#resetFormBtn').addEventListener('click', () => {
     quoteForm.reset();
@@ -527,5 +556,13 @@
   syncColor();
   setMode('eco');
   goTo(0);
+  // car3d.js es un módulo: avisa cuando está listo y toma el auto y el color del momento
+  document.addEventListener('car3d', () => {
+    window.car3d.scene(current);
+    window.car3d.show(model().id, PAINTS[paintId()][1]);
+    $$('.garage button, .model-tabs button').forEach(b => b.addEventListener('pointerenter', () => {
+      window.car3d.load(MODELS[[...b.parentNode.children].indexOf(b)].id).catch(() => {});
+    }));
+  }, { once: true });
   requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('is-lit')));
 })();
