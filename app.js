@@ -198,7 +198,7 @@
     text('.model-name', m.name);
     text('.model-title', m.title);
     text('.model-intro', m.intro);
-    $$('a[href*="wa.me"]').forEach(a => { a.href = `https://wa.me/51999999999?text=${encodeURIComponent(`Hola, deseo información sobre el modelo NODUX ${m.name}`)}`; });
+    $$('a[href*="wa.me"]').forEach(a => { a.href = `https://wa.me/51919620888?text=${encodeURIComponent(`Hola, deseo información sobre el modelo NODUX ${m.name}`)}`; });
     text('.model-price', `$ ${money(m.price)}`);
     text('.model-soles', `S/. ${money(m.price * 3.7)}${m.id === 'nx7' ? '*' : ''}`);
     text('.model-note', m.id === 'nx7'
