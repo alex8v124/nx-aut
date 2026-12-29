@@ -3,7 +3,7 @@
  * La NX-7 usa los datos del sitio. TK-9, LN-6, UR-3 y VR-1 son modelos de
  * DEMOSTRACIÓN: nombres, precios y cifras son inventados y las fotos tienen créditos en el pie legal.
  *
- * Imágenes: assets/<id>-<color>.webp, todas en el mismo encuadre (proporción 1.94).
+ * Imágenes: assets/<id>-<color>.webp (respaldo y miniaturas) y assets/<id>.glb (3D, ver car3d.js).
  */
 const PAINTS = {
   azul: ['Azul Alba', '#4d739f'], blanco: ['Blanco Perlado', '#eef0f1'], arena: ['Arena Metálico', '#cbb496'],
