@@ -14,9 +14,9 @@ Sitio web oficial y cotizador interactivo de la **NODUX NX-7 PHEV (SUV Híbrida 
 4. **Fichas laterales:** sistema híbrido, regeneración, asistencias (ADAS), medidas y opciones de carga.
 5. **Cotizador:** resumen con tu color y precio, más el formulario con validación. Al enviarlo se abre WhatsApp (+51 919 620 888) con la solicitud escrita; la persona solo presiona enviar.
 
-Las escenas se editan en `SCENES` dentro de `app.js`; los modelos (`MODELS`) y sus detalles (`DETAILS`), en `models.js`. Las fotos de TK-9, LN-6, UR-3 y VR-1 derivan de Wikimedia Commons (CC BY-SA 4.0): sus créditos están en los legales de la página y deben mantenerse.
+Las escenas se editan en `SCENES` dentro de `app.js`; los modelos (`MODELS`) y sus detalles (`DETAILS`), en `models.js`.
 
-Los modelos 3D derivan de Sketchfab (CC BY 4.0), también con créditos en los legales. Las fotos `<modelo>-<color>.webp` se generan desde el 3D: si cambias un color, usa `await car3d.snapshot('nx7', '#4d739f')` en la consola para obtener la imagen nueva.
+Los autos en 3D y las imágenes hechas con ellos derivan de modelos de Sketchfab (CC BY 4.0): sus créditos están en los legales de la página y deben mantenerse. Las fotos `<modelo>-<color>.webp` se generan desde el 3D: si cambias un color, usa `await car3d.snapshot('nx7', '#4d739f')` en la consola para obtener la imagen nueva.
 
 ---
 
